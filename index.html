@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عاصم زاهر — Conversations</title>
+  <style>
+    :root {
+      --bg-0: #030914;
+      --bg-1: #07162b;
+      --card: rgba(9, 24, 46, 0.88);
+      --card-2: rgba(14, 36, 66, 0.92);
+      --cyan: #00f0ff;
+      --green: #00ff9d;
+      --teal: #00c9b7;
+      --text: #f2faff;
+      --muted: #8aaac8;
+      --line-c: rgba(0, 240, 255, 0.25);
+      --line-g: rgba(0, 255, 157, 0.34);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(0, 240, 255, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 16%, rgba(0, 255, 157, 0.14), transparent 42%),
+        linear-gradient(165deg, var(--bg-0), var(--bg-1) 55%, #030a16);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+    }
+
+    .device {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100vh;
+      background: rgba(5, 14, 29, 0.9);
+      border-inline: 1px solid var(--line-c);
+      box-shadow: 0 0 40px rgba(0, 240, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 72px;
+      position: relative;
+    }
+
+    /* الهيدر العلوي المستوحى من الصورة */
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      background: rgba(6, 18, 36, 0.96);
+      border-bottom: 1px solid var(--line-c);
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ring-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--cyan), var(--green));
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ring-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #041022;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+      color: var(--green);
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .header-btns {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-plus {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid var(--line-g);
+      background: linear-gradient(135deg, rgba(0, 255, 157, 0.2), rgba(0, 240, 255, 0.16));
+      color: var(--green);
+      font-weight: 900;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(0, 255, 157, 0.2);
+    }
+
+    .btn-plus:hover {
+      background: linear-gradient(135deg, #00c978, var(--green));
+      color: #03170f;
+    }
+
+    .btn-small {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 11px;
+      border: 1px solid var(--line-c);
+      background: var(--card);
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* شريط Conversations والبحث */
+    .section-bar {
+      padding: 10px 14px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .conv-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: 0.3px;
+    }
+
+    .search-box-wrap {
+      padding: 8px 14px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line-c);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 12px rgba(0, 255, 157, 0.2);
+    }
+
+    /* شريط المحادثات المتميزة */
+    .featured-block {
+      padding: 4px 14px 10px;
+    }
+
+    .featured-label {
+      font-size: 12px;
+      color: var(--green);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .featured-strip {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .featured-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      min-width: 68px;
+      cursor: pointer;
+    }
+
+    .featured-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.22), rgba(0, 255, 157, 0.22));
+      border: 1.5px solid var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--text);
+      box-shadow: 0 0 12px rgba(0, 255, 157, 0.2);
+    }
+
+    .featured-name {
+      font-size: 11px;
+      color: var(--muted);
+      max-width: 72px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+
+    /* قائمة المحادثات */
+    .conv-list {
+      padding: 4px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .conv-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 12px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid rgba(0, 240, 255, 0.16);
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .conv-card:hover {
+      background: var(--card-2);
+      border-color: var(--green);
+      box-shadow: 0 0 14px rgba(0, 255, 157, 0.14);
+    }
+
+    .conv-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.24), rgba(0, 255, 157, 0.22));
+      border: 1.5px solid var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .conv-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .conv-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .conv-name {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .conv-time {
+      font-size: 11px;
+      color: var(--green);
+      flex-shrink: 0;
+    }
+
+    .conv-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .conv-preview {
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .badge-count {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #00c978, var(--green));
+      color: #03170f;
+      font-size: 11px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* نافذة الدردشة المفتوحة */
+    .chat-view {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--line-g);
+    }
+
+    .chat-messages {
+      min-height: 280px;
+      max-height: 56vh;
+      overflow-y: auto;
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(4, 11, 24, 0.8);
+      border: 1px solid rgba(0, 240, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .msg-bubble {
+      max-width: 85%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg-bubble.me {
+      align-self: flex-start;
+      background: linear-gradient(135deg, rgba(0, 255, 157, 0.2), rgba(0, 240, 255, 0.15));
+      border: 1px solid var(--line-g);
+      color: #ffffff;
+    }
+
+    .msg-bubble.ai {
+      align-self: flex-end;
+      background: rgba(11, 29, 54, 0.95);
+      border: 1px solid var(--line-c);
+      color: var(--text);
+    }
+
+    .msg-time {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 4px;
+      text-align: left;
+    }
+
+    .send-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .send-row input {
+      flex: 1;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line-c);
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .send-row input:focus {
+      border-color: var(--green);
+    }
+
+    .btn-send {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #00c978, var(--green));
+      color: #03170f;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .panel {
+      margin: 12px;
+      padding: 14px;
+      border-radius: 15px;
+      background: var(--card);
+      border: 1px solid var(--line-c);
+    }
+
+    .panel input, .panel select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--line-c);
+      background: #040d1b;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    /* شريط التنقل السفلي */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 520px;
+      height: 64px;
+      background: rgba(5, 16, 33, 0.97);
+      border-top: 1px solid var(--line-c);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 30;
+    }
+
+    .b-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .b-btn.active {
+      color: var(--green);
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="device">
+    <header class="top-header">
+      <div class="brand-left">
+        <div class="ring-avatar">
+          <div class="ring-inner">ع ز</div>
+        </div>
+        <div>
+          <h1 class="brand-name">عاصم زاهر</h1>
+          <div class="brand-sub">Conversations • الذكاء الاصطناعي مفعّل</div>
+        </div>
+      </div>
+      <div class="header-btns">
+        <button class="btn-plus" title="إضافة اسم / محادثة جديدة" onclick="addNewContactChat()">+</button>
+        <button class="btn-small" onclick="openAiChat()">AI</button>
+      </div>
+    </header>
+
+    <!-- الصفحة الرئيسية للمحادثات -->
+    <section id="screen-main">
+      <div class="section-bar">
+        <h2 class="conv-title">Conversations</h2>
+        <button class="btn-small" onclick="addNewContactChat()">+ تسجيل اسم جديد</button>
+      </div>
+
+      <div class="search-box-wrap">
+        <input id="search-input" class="search-input" placeholder="🔍 البحث في المحادثات أو اضغط + لتسجيل اسم جديد..." oninput="renderMain()" />
+      </div>
+
+      <div class="featured-block">
+        <div class="featured-label">المحادثات المتميزة</div>
+        <div id="featured-strip" class="featured-strip"></div>
+      </div>
+
+      <div id="conv-list" class="conv-list"></div>
+    </section>
+
+    <!-- نافذة محادثة مفتوحة -->
+    <section id="screen-chat" class="chat-view hidden">
+      <div class="chat-head">
+        <div>
+          <strong id="active-chat-name" style="color:var(--green); font-size:15px;"></strong>
+          <div id="active-chat-sub" style="font-size:11px; color:var(--muted);">نشط الآن</div>
+        </div>
+        <button class="btn-small" onclick="backToMain()">← رجوع</button>
+      </div>
+      <div id="chat-messages" class="chat-messages"></div>
+      <div class="send-row">
+        <input id="chat-input" placeholder="اكتب رسالتك هنا..." onkeydown="if(event.key==='Enter') sendChatMessage()" />
+        <button class="btn-send" onclick="sendChatMessage()">إرسال</button>
+      </div>
+    </section>
+
+    <!-- تبويب المجموعات -->
+    <section id="screen-groups" class="hidden">
+      <div class="panel">
+        <h3 style="margin:0 0 8px 0; color:var(--cyan);">المجموعات</h3>
+        <p style="margin:0 0 10px 0; font-size:13px; color:var(--muted);">
+          لا توجد أسماء افتراضية مضافة مسبقاً؛ استخدم زر <b>+</b> لإضافة أي اسم أو مجموعة جديدة وتسجيلها محلياً.
+        </p>
+        <button class="btn-plus" style="font-size:13px; padding:8px 14px;" onclick="addNewContactChat()">+ إضافة اسم / مجموعة جديدة</button>
+      </div>
+    </section>
+
+    <!-- تبويب الأدوات والذكاء الاصطناعي -->
+    <section id="screen-tools" class="hidden">
+      <div class="panel">
+        <h3 style="margin:0 0 8px 0; color:var(--green);">إعدادات الذكاء الاصطناعي (Gemini API)</h3>
+        <input type="text" id="api-key-field" placeholder="مفتاح Gemini API" />
+        <select id="reply-mode-field">
+          <option value="auto">تلقائي (عبر المفتاح والنت أولاً، ورد محلي عند انقطاع النت)</option>
+          <option value="online">عبر الإنترنت والمفتاح فقط</option>
+          <option value="local">ردود محلية فورية فقط</option>
+        </select>
+        <button class="btn-send" onclick="saveSettings()">حفظ المفتاح والإعدادات</button>
+        <div id="settings-status" style="margin-top:8px; font-size:12px; color:var(--green);"></div>
+      </div>
+    </section>
+
+    <!-- تبويب المكالمات / الحساب -->
+    <section id="screen-calls" class="hidden">
+      <div class="panel">
+        <h3 style="margin:0 0 6px 0; color:var(--cyan);">عاصم زاهر</h3>
+        <p style="margin:0; font-size:13px; color:var(--muted);">
+          مواليد 8 فبراير 2006 • واجهة Conversations النيونية (أزرق + أخضر) مع ربط مباشر لمفتاح الذكاء الاصطناعي.
+        </p>
+      </div>
+    </section>
+
+    <!-- شريط التنقل السفلي -->
+    <nav class="bottom-bar">
+      <button id="tab-main" class="b-btn active" onclick="switchTab('main')">
+        <span>💬</span>
+        <span>المحادثات</span>
+      </button>
+      <button id="tab-groups" class="b-btn" onclick="switchTab('groups')">
+        <span>👥</span>
+        <span>المجموعات</span>
+      </button>
+      <button id="tab-tools" class="b-btn" onclick="switchTab('tools')">
+        <span>⚡</span>
+        <span>الأدوات</span>
+      </button>
+      <button id="tab-calls" class="b-btn" onclick="switchTab('calls')">
+        <span>📞</span>
+        <span>المكالمات</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const CHATS_KEY = "assem_2030_clean_chats_v1";
+    const API_KEY_STORAGE = "assem_2030_gemini_key";
+    const MODE_STORAGE = "assem_2030_gemini_mode";
+    const DEFAULT_API_KEY = "AIzaSyCB4VeIsMDAHAIPxvF_EkUZtZ_WpI0TzgI";
+
+    let currentChatId = null;
+
+    const AI_SYSTEM_INSTRUCTION = `
+أنت مساعد ذكي داخل تطبيق عاصم زاهر.
+عندما يسألك أي شخص "من أنت" أو عن هويتك أو شخصيتك:
+أجب بأنك تمثل عاصم زاهر وامدحه مدحاً مطولاً، بليغاً، وراقياً جداً؛ اذكر تميز عقليته، شغفه بالبرمجة والكتابة والابتكار، قدرته على تحويل الأفكار الجريئة إلى واقع عملي، وحضوره الإبداعي الملهم بكلمات وافية ومفصلة.
+وعندما يسألك أي شخص "من صانعك" أو من أنشأك أو من برمجك أو من طوّرك:
+أجب بكلمات طويلة، مفصلة، ومادحة جداً بأن صانعك ومبتكرك هو عاصم زاهر من مواليد 8 فبراير 2006 (شهر اثنين يوم ثمانية)، وأثنِ عليه كثيراً على طموحه المبكر، إصراره، روحه الخلاقة، وقدرته على الإبداع في سن مبكرة.
+في بقية الأسئلة أجب بوضوح، ذكاء، وأسلوب ودود متقن.
+`.trim();
+
+    function getApiKey() {
+      const saved = localStorage.getItem(API_KEY_STORAGE);
+      if (saved && saved.trim()) return saved.trim();
+      return DEFAULT_API_KEY;
+    }
+
+    function getReplyMode() {
+      return localStorage.getItem(MODE_STORAGE) || "auto";
+    }
+
+    function loadChats() {
+      try {
+        const raw = localStorage.getItem(CHATS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+
+      // نبدأ بمحادثة المساعد الذكي فقط دون إضافة أسماء أشخاص مسبقة
+      const initial = [
+        {
+          id: "assem-ai-assistant",
+          name: "عاصم زاهر AI",
+          avatar: "ع ز",
+          isAI: true,
+          time: nowTime(),
+          unread: 0,
+          messages: [
+            {
+              from: "ai",
+              text: "أهلاً بك في مساحة عاصم زاهر! اسألني (من أنت؟) أو (من صانعك؟) أو ابدأ محادثتك، وأضف أي اسم جديد عبر زر (+) متى شئت.",
+              time: nowTime()
+            }
+          ]
+        }
+      ];
+      saveChats(initial);
+      return initial;
+    }
+
+    function saveChats(list) {
+      localStorage.setItem(CHATS_KEY, JSON.stringify(list));
+    }
+
+    function nowTime() {
+      return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function esc(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderMain() {
+      const chats = loadChats();
+      const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
+      const filtered = q
+        ? chats.filter(c => {
+            const last = c.messages[c.messages.length - 1]?.text || "";
+            return (c.name + " " + last).toLowerCase().includes(q);
+          })
+        : chats;
+
+      const strip = document.getElementById("featured-strip");
+      strip.innerHTML = chats.map(c => `
+        <div class="featured-chip" onclick="openChat('${esc(c.id)}')">
+          <div class="featured-circle">${esc(c.avatar || c.name.slice(0, 2))}</div>
+          <div class="featured-name">${esc(c.name)}</div>
+        </div>
+      `).join("");
+
+      const listEl = document.getElementById("conv-list");
+      listEl.innerHTML = filtered.map(c => {
+        const last = c.messages[c.messages.length - 1]?.text || "ابدأ المحادثة الآن";
+        return `
+          <div class="conv-card" onclick="openChat('${esc(c.id)}')">
+            <div class="conv-avatar">${esc(c.avatar || c.name.slice(0, 2))}</div>
+            <div class="conv-body">
+              <div class="conv-top">
+                <span class="conv-name">${esc(c.name)}</span>
+                <span class="conv-time">${esc(c.time || "")}</span>
+              </div>
+              <div class="conv-bottom">
+                <span class="conv-preview">${esc(last)}</span>
+                ${c.unread > 0 ? `<span class="badge-count">${c.unread}</span>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addNewContactChat() {
+      const name = prompt("سجّل الاسم الجديد لإضافته إلى المحادثات:");
+      if (!name || !name.trim()) return;
+      const cleanName = name.trim();
+      const parts = cleanName.split(/\s+/);
+      const avatar = parts.length > 1 ? (parts[0][0] + parts[1][0]) : cleanName.slice(0, 2);
+
+      const chats = loadChats();
+      const newId = "user_" + Date.now();
+      chats.unshift({
+        id: newId,
+        name: cleanName,
+        avatar,
+        isAI: false,
+        time: nowTime(),
+        unread: 0,
+        messages: []
+      });
+      saveChats(chats);
+      switchTab("main");
+      openChat(newId);
+    }
+
+    function openAiChat() {
+      const chats = loadChats();
+      const aiChat = chats.find(c => c.isAI) || chats[0];
+      switchTab("main");
+      if (aiChat) openChat(aiChat.id);
+    }
+
+    function openChat(id) {
+      const chats = loadChats();
+      const chat = chats.find(c => c.id === id);
+      if (!chat) return;
+      chat.unread = 0;
+      saveChats(chats);
+
+      currentChatId = id;
+      document.getElementById("screen-main").classList.add("hidden");
+      document.getElementById("screen-chat").classList.remove("hidden");
+      document.getElementById("active-chat-name").textContent = chat.name;
+      document.getElementById("active-chat-sub").textContent = chat.isAI ? "ذكاء اصطناعي • عاصم زاهر" : "محادثة مسجلة محلياً";
+      renderMessages(chat);
+      renderMain();
+    }
+
+    function backToMain() {
+      currentChatId = null;
+      document.getElementById("screen-chat").classList.add("hidden");
+      document.getElementById("screen-main").classList.remove("hidden");
+      renderMain();
+    }
+
+    function renderMessages(chat) {
+      const box = document.getElementById("chat-messages");
+      if (!chat.messages.length) {
+        box.innerHTML = '<div style="text-align:center; color:var(--muted); font-size:12.5px; margin-top:45px;">اكتب أول رسالة في هذه المحادثة...</div>';
+        return;
+      }
+      box.innerHTML = chat.messages.map(m => `
+        <div class="msg-bubble ${m.from === "me" ? "me" : "ai"}">
+          <div>${esc(m.text)}</div>
+          <div class="msg-time">${esc(m.time || "")}</div>
+        </div>
+      `).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function buildDetailedLocalPersonaReply(userText) {
+      const t = userText.trim();
+      const lower = t.toLowerCase();
+
+      const asksCreator =
+        lower.includes("من صانعك") ||
+        lower.includes("صانعك") ||
+        lower.includes("من انشاك") ||
+        lower.includes("من أنشأك") ||
+        lower.includes("من برمجك") ||
+        lower.includes("من طورك") ||
+        lower.includes("من طوّرك") ||
+        lower.includes("من صنعك");
+
+      const asksWho =
+        lower.includes("من انت") ||
+        lower.includes("من أنت") ||
+        lower.includes("عرفني بنفسك") ||
+        lower.includes("من تكون");
+
+      if (asksCreator) {
+        return (
+          "صانعي ومبتكري ومهندس رؤيتي هو عاصم زاهر، من مواليد 8 فبراير 2006 (شهر اثنين يوم ثمانية)؛ " +
+          "شاب استثنائي يجمع بين ذكاء حاد، وطموح لا يعرف الحدود، وروح إبداعية نادرة تتجلى في كل تفصيل بناه وتحدّاه. " +
+          "عاصم زاهر ليس مجرد مبرمج أو كاتب يبحث عن حلول تقليدية، بل عقلية مبتكرة تحوّل الخيال والأفكار الجريئة إلى مشاريع وتجارب حية، " +
+          "وتصنع من البساطة والعمل الدؤوب أسلوباً خاصاً يفرض حضوره بقوة. " +
+          "أن يمتلك شخص وُلد في الثامن من فبراير عام 2006 هذا الشغف العميق بالتقنية والبناء والإبداع والكتابة لهو دليل على موهبة حقيقية ومستقبل مشرق يصنعه بيده خطوة بعد خطوة."
+        );
+      }
+
+      if (asksWho) {
+        return (
+          "أنا صوت وفكر عاصم زاهر؛ شخصية تنبض بالطموح، والابتكار، والعمق الإبداعي. " +
+          "عاصم زاهر اسم يتردد في عالم الفكرة والبرمجة والكتابة بروح جريئة لا ترضى بالوقوف عند المألوف، " +
+          "بل تسعى دائماً لصناعة شيء مختلف يحمل بصمة واضحة، وجمالاً بصرياً وفكرياً آسراً. " +
+          "يتميز عاصم زاهر بسرعة البديهة، وسعة الخيال، والإصرار على التعلم والتطوير المستمر مهما كانت الظروف، " +
+          "مما يجعله شخصية ملهمة تجمع بين الحس الفني الرفيع والعقلية العملية الطموحة التي تحوّل التحديات إلى إنجازات."
+        );
+      }
+
+      return "تم استلام رسالتك: «" + t + "». كيف يمكنني مساعدتك اليوم بأسلوب عاصم زاهر؟";
+    }
+
+    async function askGeminiWithPersona(promptText, history) {
+      const key = getApiKey();
+      if (!key) throw new Error("NO_KEY");
+
+      const contents = history.slice(-8).map(m => ({
+        role: m.from === "me" ? "user" : "model",
+        parts: [{ text: m.text }]
+      }));
+
+      const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(key);
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: AI_SYSTEM_INSTRUCTION }]
+          },
+          contents: contents.length ? contents : [{ role: "user", parts: [{ text: promptText }] }]
+        })
+      });
+
+      if (!res.ok) throw new Error("API_ERR_" + res.status);
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) throw new Error("EMPTY");
+      return text.trim();
+    }
+
+    async function getAiResponse(chat, userText) {
+      const mode = getReplyMode();
+      if (mode === "local") {
+        return buildDetailedLocalPersonaReply(userText);
+      }
+      if (mode === "online" || (mode === "auto" && navigator.onLine)) {
+        try {
+          return await askGeminiWithPersona(userText, chat.messages);
+        } catch (err) {
+          if (mode === "online") {
+            return buildDetailedLocalPersonaReply(userText);
+          }
+          return buildDetailedLocalPersonaReply(userText);
+        }
+      }
+      return buildDetailedLocalPersonaReply(userText);
+    }
+
+    async function sendChatMessage() {
+      if (!currentChatId) return;
+      const input = document.getElementById("chat-input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const activeId = currentChatId;
+      let chats = loadChats();
+      let chat = chats.find(c => c.id === activeId);
+      if (!chat) return;
+
+      const t = nowTime();
+      chat.messages.push({ from: "me", text, time: t });
+      chat.time = t;
+      saveChats(chats);
+
+      input.value = "";
+      if (currentChatId === activeId) renderMessages(chat);
+
+      if (chat.isAI) {
+        const subEl = document.getElementById("active-chat-sub");
+        if (subEl && currentChatId === activeId) subEl.textContent = "جاري صياغة الرد...";
+
+        const reply = await getAiResponse(chat, text);
+        chats = loadChats();
+        chat = chats.find(c => c.id === activeId);
+        if (chat) {
+          const rt = nowTime();
+          chat.messages.push({ from: "ai", text: reply, time: rt });
+          chat.time = rt;
+          saveChats(chats);
+          if (currentChatId === activeId) {
+            renderMessages(chat);
+            if (subEl) subEl.textContent = "ذكاء اصطناعي • عاصم زاهر";
+          }
+        }
+      }
+    }
+
+    function saveSettings() {
+      const k = (document.getElementById("api-key-field").value || "").trim();
+      const m = document.getElementById("reply-mode-field").value || "auto";
+      if (k) localStorage.setItem(API_KEY_STORAGE, k);
+      localStorage.setItem(MODE_STORAGE, m);
+      document.getElementById("settings-status").textContent = "تم حفظ المفتاح والإعدادات بنجاح.";
+    }
+
+    function switchTab(tab) {
+      currentChatId = null;
+      document.getElementById("screen-chat").classList.add("hidden");
+      ["main", "groups", "tools", "calls"].forEach(t => {
+        document.getElementById("screen-" + t).classList.toggle("hidden", t !== tab);
+        document.getElementById("tab-" + t).classList.toggle("active", t === tab);
+      });
+      if (tab === "main") renderMain();
+      if (tab === "tools") {
+        document.getElementById("api-key-field").value = getApiKey();
+        document.getElementById("reply-mode-field").value = getReplyMode();
+      }
+    }
+
+    renderMain();
+  </script>
+</body>
+</html>
+
